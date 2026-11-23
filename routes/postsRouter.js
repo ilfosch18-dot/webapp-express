@@ -16,7 +16,21 @@ const router = express.Router();
 
 ////////////////// INDEX - visualizzazione di tutti gli elementi (read)
 router.get("/", async (req, res) => {
-  const posts = await prisma.post.findMany();
+  // const posts = await prisma.post.findMany();
+
+  // uso di select per i soli post dove isPublic è true
+  const posts = await prisma.post.findMany({
+    select: {
+      id: true,
+      title: true,
+      author: true,
+      isPublic: true,
+      categoryId: true,
+    },
+    where: {
+      isPublic: true,
+    },
+  });
 
   res.json(posts);
 });

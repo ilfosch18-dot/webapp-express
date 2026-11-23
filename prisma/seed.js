@@ -1,4 +1,4 @@
-import prisma from "../libs/PrismaClient.js";
+import prisma from "../libs/prismaClient.js";
 import { faker } from "@faker-js/faker";
 
 // logica del seed
@@ -6,9 +6,9 @@ async function main() {
   console.log("Seeding start");
 
   // cancello le categorie esistenti
-  await prisma.category.deleteMany();
-  // cancello i post esistenti
   await prisma.post.deleteMany();
+  // cancello i post esistenti
+  await prisma.category.deleteMany();
 
   /**
    *  CREAZIONE DI CATEGORIE (10x)
