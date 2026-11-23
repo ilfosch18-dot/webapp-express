@@ -108,9 +108,21 @@ router.put("/:id", (req, res) => {
 });
 
 ////////////////// PATCH - modifica parziale di un elemento preciso tramite ID (update)
-router.patch("/:id", (req, res) => {
+router.patch("/:id", async (req, res) => {
   // utilizzo Number per convertire l'id da stringa a numero
   const id = Number(req.params.id);
+  const { author, description } = req.body;
+
+  const modifiedPost = await prisma.post.update({
+    where: {
+      id,
+    },
+    data: {
+      author,
+      description,
+    },
+  });
+
   res.send(`Modifica parziale di un post con id ${id}`);
 });
 
