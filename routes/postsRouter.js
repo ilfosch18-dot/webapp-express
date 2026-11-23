@@ -2,6 +2,7 @@
 import express from "express";
 import prisma from "../libs/prismaClient.js";
 import sendError from "../utilities/sendError.js";
+import isValidString from "../utilities/sendError.js";
 
 const router = express.Router();
 
@@ -63,10 +64,36 @@ router.get("/:id", async (req, res) => {
 ////////////////// STORE - creazione di un nuovo elemento (create)
 router.post("/", async (req, res) => {
   // uso req.body perchè sto leggendo i dati che il client invia nel body della richiesta
-  const body = req.body;
+  const { title, author, isPublic, categoryId } = req.body;
+
+  // validazione per stringhe valide nel titolo e nell'autore
+  if (!isValidString(title) || !isValidString(author)) {
+    return sendError(res, 400, "Il titolo e l'autore sono richiesti");
+  }
+
+  // Validazione per categoryId valido
+  if (!Number.isInteger(categoryId)) {
+    return sendError(res, 400, "CategoryId non valido");
+  }
+
+  // Verifico che la categoria esista nel database
+  const category = await prisma.category.findUnique({
+    where: {
+      id: categoryId,
+    },
+  });
+
+  if (!category) {
+    return sendError(res, 400, "CategoryId non valida");
+  }
 
   const createdPost = await prisma.post.create({
-    data: body,
+    data: {
+      title,
+      author,
+      isPublic,
+      categoryId,
+    },
   });
 
   res.status(201).json(createdPost);
