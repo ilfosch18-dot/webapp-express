@@ -61,10 +61,16 @@ router.get("/:id", async (req, res) => {
 });
 
 ////////////////// STORE - creazione di un nuovo elemento (create)
-router.post("/", (req, res) => {
+router.post("/", async (req, res) => {
   // uso req.body perchè sto leggendo i dati che il client invia nel body della richiesta
   const body = req.body;
-  res.send(`Creo un nuovo post`);
+
+  const createdPost = await prisma.post.create({
+    data: body,
+  });
+
+  res.status(201).json(createdPost);
+  //  res.send(`Creo un nuovo post`);
 });
 
 ////////////////// PUT - modifica intera di un elemento preciso tramite ID (update)
