@@ -36,10 +36,31 @@ router.get("/", async (req, res) => {
 });
 
 ////////////////// SHOW - visualizzazione dettaglio di un singolo e preciso ID(parametro dinamico) (read)
-router.get("/:id", (req, res) => {
+router.get("/:id", async (req, res) => {
   // utilizzo Number per convertire l'id da stringa a numero
   const id = Number(req.params.id);
-  res.send(`Dettaglio del post con id ${id}`);
+
+  // Validazione se id sia un numero intero valido
+  if (!Number.isInteger(id)) {
+    return res.status(400).json({
+      error: "Id invalido",
+    });
+  }
+
+  const selectedPost = await prisma.post.findUnique({
+    where: {
+      id: id,
+    },
+  });
+
+  // Validazione se id non esiste
+  // RICORDA, l'errore 404 va sempre dopo la query sennò ottengo errore:Cannot access 'selectedPost' before initialization )
+  if (!selectedPost) {
+    return res.status(404).json({
+      error: "Id non trovato",
+    });
+  }
+  res.json(selectedPost);
 });
 
 ////////////////// STORE - creazione di un nuovo elemento (create)
