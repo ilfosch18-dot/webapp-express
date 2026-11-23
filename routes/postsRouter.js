@@ -115,9 +115,29 @@ router.patch("/:id", (req, res) => {
 });
 
 ////////////////// DELETE - cancellazione di un elemento preciso tramite ID (delete/destroy)
-router.delete("/:id", (req, res) => {
+router.delete("/:id", async (req, res) => {
   // utilizzo Number per convertire l'id da stringa a numero
   const id = Number(req.params.id);
+
+  // validazione di id corretto
+  if (!Number.isInteger(id)) {
+    return sendError(res, 400, "Id non valido");
+  }
+
+  const deletedPost = await prisma.post.findUnique({
+    where: {
+      id,
+    },
+  });
+  if (!deletedPost) {
+    return sendError(res, 404, "Id non esistente");
+  }
+  await prisma.post.delete({
+    where: {
+      id: id,
+    },
+  });
+
   res.send(`Cancellazione di un post con id ${id}`);
 });
 
