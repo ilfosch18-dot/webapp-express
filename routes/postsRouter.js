@@ -113,6 +113,11 @@ router.patch("/:id", async (req, res) => {
   const id = Number(req.params.id);
   const { author, description } = req.body;
 
+  // validazione di id corretto
+  if (!Number.isInteger(id)) {
+    return sendError(res, 400, "Id non valido");
+  }
+
   const modifiedPost = await prisma.post.update({
     where: {
       id,
@@ -122,6 +127,12 @@ router.patch("/:id", async (req, res) => {
       description,
     },
   });
+  /**
+ * PENSAVO ANDASSE BENE MA A QUANTO PARE CON PATCH BISOGNA FARE UNA VALIDAZIONE DIVERSA   
+ * 
+ * if (!modifiedPost) {
+    return sendError(res, 404, "Post non esistente");
+  } */
 
   res.send(`Modifica parziale di un post con id ${id}`);
 });
