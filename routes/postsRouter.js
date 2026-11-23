@@ -101,9 +101,24 @@ router.post("/", async (req, res) => {
 });
 
 ////////////////// PUT - modifica intera di un elemento preciso tramite ID (update)
-router.put("/:id", (req, res) => {
+router.put("/:id", async (req, res) => {
   // utilizzo Number per convertire l'id da stringa a numero
   const id = Number(req.params.id);
+  const { title, author, description, isPublic, categoryId } = req.body;
+
+  const totalModifiedPost = await prisma.post.update({
+    where: {
+      id,
+    },
+    data: {
+      title,
+      author,
+      description,
+      isPublic,
+      categoryId,
+    },
+  });
+
   res.send(`Modifica di un post con id ${id}`);
 });
 
