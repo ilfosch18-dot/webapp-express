@@ -5,6 +5,11 @@ import { faker } from "@faker-js/faker";
 async function main() {
   console.log("Seeding start");
 
+  // cancello le categorie esistenti
+  await prisma.category.deleteMany();
+  // cancello i post esistenti
+  await prisma.post.deleteMany();
+
   /**
    *  CREAZIONE DI CATEGORIE (10x)
    *
@@ -28,6 +33,27 @@ async function main() {
   const categories = await prisma.category.findMany();
 
   console.log(categories);
+
+  /**
+   * CREAZIONE DI POST (10x)
+   */
+  const postsNames = faker.helpers
+    .uniqueArray(faker.book.title, 10)
+    .map((title) => ({
+      title: title,
+      description: faker.lorem.paragraph({ min: 1, max: 3 }),
+      author: faker.book.author(),
+      categoryId: faker.helpers.arrayElement(categories).id,
+      isPublic: faker.datatype.boolean(),
+    }));
+
+  await prisma.post.createMany({
+    data: postsNames,
+    skipDuplicates: true,
+  });
+
+  const posts = await prisma.post.findMany();
+  console.log(posts);
 }
 
 main()

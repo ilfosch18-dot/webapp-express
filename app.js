@@ -2,7 +2,7 @@
 import express from "express";
 import postsRouter from "./routes/postsRouter.js";
 import errorNotFound from "./middlewares/errorNotFound.js";
-import errorsHandler from "./middlewares/errors500.js";
+import errorsHandler from "./middlewares/errorsHandler.js";
 
 ////////////////// SETUP - app è l'oggetto principale attraverso cui configuro il server
 const app = express();

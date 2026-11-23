@@ -1,5 +1,6 @@
 ////////////////// IMPORTO express
 import express from "express";
+import prisma from "../libs/prismaClient.js";
 
 const router = express.Router();
 
@@ -14,8 +15,10 @@ const router = express.Router();
  */
 
 ////////////////// INDEX - visualizzazione di tutti gli elementi (read)
-router.get("/", (req, res) => {
-  res.send("Lista dei posts");
+router.get("/", async (req, res) => {
+  const posts = await prisma.post.findMany();
+
+  res.json(posts);
 });
 
 ////////////////// SHOW - visualizzazione dettaglio di un singolo e preciso ID(parametro dinamico) (read)
