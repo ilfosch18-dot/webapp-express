@@ -1,6 +1,7 @@
 ////////////////// IMPORTO express
 import express from "express";
 import prisma from "../libs/prismaClient.js";
+import sendError from "../utilities/sendError.js";
 
 const router = express.Router();
 
@@ -42,9 +43,7 @@ router.get("/:id", async (req, res) => {
 
   // Validazione se id sia un numero intero valido
   if (!Number.isInteger(id)) {
-    return res.status(400).json({
-      error: "Id invalido",
-    });
+    return sendError(res, 400, "Id non valido");
   }
 
   const selectedPost = await prisma.post.findUnique({
@@ -56,9 +55,7 @@ router.get("/:id", async (req, res) => {
   // Validazione se id non esiste
   // RICORDA, l'errore 404 va sempre dopo la query sennò ottengo errore:Cannot access 'selectedPost' before initialization )
   if (!selectedPost) {
-    return res.status(404).json({
-      error: "Id non trovato",
-    });
+    return sendError(res, 404, "Post id non esistente");
   }
   res.json(selectedPost);
 });
