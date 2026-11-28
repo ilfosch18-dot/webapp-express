@@ -1,5 +1,6 @@
 ////////////////// IMPORTO express
 import express from "express";
+import cors from "cors";
 import armorsRouter from "./routes/armorsRouter.js";
 import errorNotFound from "./middlewares/errorNotFound.js";
 import errorsHandler from "./middlewares/errorsHandler.js";
@@ -9,6 +10,12 @@ const app = express();
 // APP_PORT è una variabile di ambiente che ho inserito in .env, nel caso in cui non fosse presente prende 3000 come default
 const port = process.env.APP_PORT || 3000;
 
+////////////////// MIDDLEWARES DI SETUP - permette al server di indicare quale origini possono interagire con il browser
+app.use(
+  cors({
+    origin: "http://localhost:5173", // qui ricordati di togliere lo slash finale
+  }),
+);
 ////////////////// MIDDLEWARES DI SETUP - permette di interpretare le richieste json
 app.use(express.json());
 
