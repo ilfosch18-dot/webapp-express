@@ -4,10 +4,9 @@ import {
   index,
   show,
   store,
-  update,
   modify,
   destroy,
-} from "../controllers/postsController.js";
+} from "../controllers/armorsController.js";
 
 const router = express.Router();
 
@@ -29,9 +28,6 @@ router.get("/:id", show);
 
 ////////////////// STORE - creazione di un nuovo elemento (create)
 router.post("/", store);
-
-////////////////// PUT - modifica intera di un elemento preciso tramite ID (update)
-router.put("/:id", update);
 
 ////////////////// PATCH - modifica parziale di un elemento preciso tramite ID (update)
 router.patch("/:id", modify);

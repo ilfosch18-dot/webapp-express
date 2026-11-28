@@ -1,6 +1,6 @@
 ////////////////// IMPORTO express
 import express from "express";
-import postsRouter from "./routes/postsRouter.js";
+import armorsRouter from "./routes/armorsRouter.js";
 import errorNotFound from "./middlewares/errorNotFound.js";
 import errorsHandler from "./middlewares/errorsHandler.js";
 
@@ -17,8 +17,8 @@ app.get("/", (req, res) => {
   res.send("Homepage");
 });
 
-////////////////// resitrazione rotta posts
-app.use("/posts", postsRouter);
+////////////////// resitrazione rotta armors
+app.use("/armors", armorsRouter);
 
 // middlewares per gestione errori
 app.use(errorNotFound);
