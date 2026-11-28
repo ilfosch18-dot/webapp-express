@@ -38,4 +38,5 @@ router.patch("/:id", modify);
 
 ////////////////// DELETE - cancellazione di un elemento preciso tramite ID (delete/destroy)
 router.delete("/:id", destroy);
+
 export default router;

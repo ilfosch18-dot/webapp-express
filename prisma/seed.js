@@ -1,7 +1,7 @@
 import prisma from "../libs/prismaClient.js";
 import { faker } from "@faker-js/faker";
 
-// logica del seed
+// logica del seed utilizzando faker
 async function main() {
   console.log("Seeding start");
 

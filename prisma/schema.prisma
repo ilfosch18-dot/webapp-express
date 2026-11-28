@@ -12,23 +12,50 @@ datasource db {
   provider = "mysql"
 }
 
+enum Strength {
+  Low
+  Medium
+  High
+}
+
 ////////////////// MODELLI
-model Post {
-  id          Int      @id @default(autoincrement())
-  title       String   @unique
-  description String?  @db.Text
-  author      String   @db.TinyText
-  isPublic    Boolean  @default(false)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  category    Category @relation(fields: [categoryId], references: [id])
-  categoryId  Int
+model Armor {
+  id           Int          @id @default(autoincrement())
+  name         String       @unique
+  model        String?
+  description  String       @db.Text
+  author       String       @db.TinyText
+  image        String
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  strength     Strength
+  speed        Strength
+  durability   Strength
+  firepower    Strength
+  category     Category     @relation(fields: [categoryId], references: [id])
+  categoryId   Int
+  technologies Technology[]
+  movies       Movie[]
 }
 
 model Category {
-  id        Int      @id @default(autoincrement())
-  title     String   @unique
-  posts     Post[]
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String   @db.Text
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  armors      Armor[]
+}
+
+model Technology {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  description String  @db.Text
+  armors      Armor[]
+}
+
+model Movie {
+  id     Int     @id @default(autoincrement())
+  title  String
+  armors Armor[]
 }
