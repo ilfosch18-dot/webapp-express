@@ -20,38 +20,39 @@ enum Strength {
 
 ////////////////// MODELLI
 model Armor {
-  id           Int          @id @default(autoincrement())
-  name         String       @unique
+  id           Int        @id @default(autoincrement())
+  name         String     @unique
   model        String?
-  description  String       @db.Text
-  author       String       @db.TinyText
+  description  String     @db.Text
+  author       String     @db.TinyText
   image        String
-  createdAt    DateTime     @default(now())
-  updatedAt    DateTime     @updatedAt
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
   strength     Strength
   speed        Strength
   durability   Strength
   firepower    Strength
-  category     Category     @relation(fields: [categoryId], references: [id])
+  category     Category   @relation(fields: [categoryId], references: [id])
   categoryId   Int
-  technologies Technology[]
-  movies       Movie[]
+  technologyId Int
+  technology   Technology @relation(fields: [technologyId], references: [id])
+  movieId      Int
+  movie        Movie      @relation(fields: [movieId], references: [id])
 }
 
 model Category {
   id          Int      @id @default(autoincrement())
   name        String   @unique
-  description String   @db.Text
+  description String?  @db.Text
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   armors      Armor[]
 }
 
 model Technology {
-  id          Int     @id @default(autoincrement())
-  name        String  @unique
-  description String  @db.Text
-  armors      Armor[]
+  id     Int     @id @default(autoincrement())
+  name   String  @unique
+  armors Armor[]
 }
 
 model Movie {
