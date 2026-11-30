@@ -20,6 +20,9 @@ export async function show(req, res) {
     where: {
       id: id,
     },
+    include: {
+      category: true,
+    },
   });
 
   // Validazione se id non esiste
