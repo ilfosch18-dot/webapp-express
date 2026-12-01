@@ -4,6 +4,7 @@ import cors from "cors";
 import armorsRouter from "./routes/armorsRouter.js";
 import errorNotFound from "./middlewares/errorNotFound.js";
 import errorsHandler from "./middlewares/errorsHandler.js";
+import categoriesRouter from "./routes/categoriesRouter.js";
 
 ////////////////// SETUP - app è l'oggetto principale attraverso cui configuro il server
 const app = express();
@@ -26,6 +27,8 @@ app.get("/", (req, res) => {
 
 ////////////////// resitrazione rotta armors
 app.use("/armors", armorsRouter);
+////////////////// resitrazione rotta categories
+app.use("/categories", categoriesRouter);
 
 // middlewares per gestione errori
 app.use(errorNotFound);
