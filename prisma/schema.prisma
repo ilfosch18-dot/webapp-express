@@ -24,7 +24,7 @@ model Armor {
   name         String     @unique
   model        String?
   description  String     @db.Text
-  author       String     @db.TinyText
+  author       String     @default("Tony Stark") @db.VarChar(100)
   image        String
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
