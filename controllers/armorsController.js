@@ -39,7 +39,6 @@ export async function store(req, res) {
     name,
     model,
     description,
-    author,
     image,
     strength,
     speed,
@@ -50,9 +49,9 @@ export async function store(req, res) {
     categoryId,
   } = req.body;
 
-  // validazione per stringhe valide nel titolo e nell'autore
-  if (!isValidString(name) || !isValidString(author)) {
-    return sendError(res, 400, "Il titolo e l'autore sono richiesti");
+  // validazione per stringhe valide nel titolo
+  if (!isValidString(name)) {
+    return sendError(res, 400, "Il titolo è richiesto");
   }
 
   // Validazione per categoryId valido
@@ -106,7 +105,6 @@ export async function store(req, res) {
       name,
       model,
       description,
-      author,
       image,
       firepower,
       speed,
