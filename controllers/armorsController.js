@@ -142,7 +142,6 @@ export async function modify(req, res) {
     model,
     description,
     author,
-    image,
     strength,
     speed,
     durability,
@@ -151,6 +150,11 @@ export async function modify(req, res) {
     technologyId,
     movieId,
   } = req.body;
+
+  // creo una variabile (op.ternario)
+  // controllo la modifica di un file (recupero il suo percorso e nome)
+  // altrimenti assegno undefined, perché il campo image è opzionale e potrei non voler modificarla
+  const image = req.file ? `uploads/${req.file.filename}` : undefined;
 
   // validazione del formato di id
   if (!Number.isInteger(id)) {
@@ -166,14 +170,18 @@ export async function modify(req, res) {
     return sendError(res, 404, "Armatura non trovata");
   }
 
+  // converto gli ID da stringhe a numeri interi, perché i dati inviati tramite FormData arrivano come stringhe
+  const categoryIdNumber =
+    categoryId !== undefined ? Number(categoryId) : undefined;
+
   // validazione categoryId
   if (categoryId !== undefined) {
-    if (!Number.isInteger(categoryId)) {
+    if (!Number.isInteger(categoryIdNumber)) {
       return sendError(res, 400, "CategoryId non valido");
     }
 
     const category = await prisma.category.findUnique({
-      where: { id: categoryId },
+      where: { id: categoryIdNumber },
     });
 
     if (!category) {
@@ -181,14 +189,18 @@ export async function modify(req, res) {
     }
   }
 
+  // converto gli ID da stringhe a numeri interi, perché i dati inviati tramite FormData arrivano come stringhe
+  const technologyIdNumber =
+    technologyId !== undefined ? Number(technologyId) : undefined;
+
   // validazione technologyId
   if (technologyId !== undefined) {
-    if (!Number.isInteger(technologyId)) {
+    if (!Number.isInteger(technologyIdNumber)) {
       return sendError(res, 400, "TechnologyId non valido");
     }
 
     const technology = await prisma.technology.findUnique({
-      where: { id: technologyId },
+      where: { id: technologyIdNumber },
     });
 
     if (!technology) {
@@ -196,14 +208,17 @@ export async function modify(req, res) {
     }
   }
 
+  // converto gli ID da stringhe a numeri interi, perché i dati inviati tramite FormData arrivano come stringhe
+  const movieIdNumber = movieId !== undefined ? Number(movieId) : undefined;
+
   // validazione movieId
   if (movieId !== undefined) {
-    if (!Number.isInteger(movieId)) {
+    if (!Number.isInteger(movieIdNumber)) {
       return sendError(res, 400, "MovieId non valido");
     }
 
     const movie = await prisma.movie.findUnique({
-      where: { id: movieId },
+      where: { id: movieIdNumber },
     });
 
     if (!movie) {
@@ -224,9 +239,9 @@ export async function modify(req, res) {
       speed,
       durability,
       firepower,
-      categoryId,
-      technologyId,
-      movieId,
+      categoryId: categoryIdNumber,
+      technologyId: technologyIdNumber,
+      movieId: movieIdNumber,
     },
   });
 
