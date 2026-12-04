@@ -7,6 +7,7 @@ import {
   modify,
   destroy,
 } from "../controllers/armorsController.js";
+import upload from "../middlewares/uploads.js";
 
 const router = express.Router();
 
@@ -27,10 +28,10 @@ router.get("/", index);
 router.get("/:id", show);
 
 ////////////////// STORE - creazione di un nuovo elemento (create)
-router.post("/", store);
+router.post("/", upload.single("image"), store);
 
 ////////////////// PATCH - modifica parziale di un elemento preciso tramite ID (update)
-router.patch("/:id", modify);
+router.patch("/:id", upload.single("image"), modify);
 
 ////////////////// DELETE - cancellazione di un elemento preciso tramite ID (delete/destroy)
 router.delete("/:id", destroy);

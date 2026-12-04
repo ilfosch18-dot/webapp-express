@@ -39,7 +39,6 @@ export async function store(req, res) {
     name,
     model,
     description,
-    image,
     strength,
     speed,
     durability,
@@ -49,24 +48,27 @@ export async function store(req, res) {
     categoryId,
   } = req.body;
 
+  // creo una variabile (op.ternario)
+  // controllo il caricamento di un file (recupero il suo percorso e nome)
+  // altrimenti assegno null, perché il campo image è opzionale
+  const image = req.file ? `uploads/${req.file.filename}` : null;
+
   // validazione per stringhe valide nel titolo
   if (!isValidString(name)) {
     return sendError(res, 400, "Il titolo è richiesto");
   }
 
-  // Validazione per categoryId valido
-  if (!Number.isInteger(categoryId)) {
-    return sendError(res, 400, "CategoryId non valido");
-  }
+  // converto gli ID da stringhe a numeri interi, perché i dati inviati tramite FormData arrivano come stringhe
+  const technologyIdNumber = Number(technologyId);
 
   // Validazione per technologyId valido
-  if (!Number.isInteger(technologyId)) {
+  if (!Number.isInteger(technologyIdNumber)) {
     return sendError(res, 400, "TechnologyId non valido");
   }
 
   const technology = await prisma.technology.findUnique({
     where: {
-      id: technologyId,
+      id: technologyIdNumber,
     },
   });
 
@@ -74,14 +76,17 @@ export async function store(req, res) {
     return sendError(res, 400, "TechnologyId non valido");
   }
 
+  // converto gli ID da stringhe a numeri interi, perché i dati inviati tramite FormData arrivano come stringhe
+  const movieIdNumber = Number(movieId);
+
   // Validazione per movieId valido
-  if (!Number.isInteger(movieId)) {
+  if (!Number.isInteger(movieIdNumber)) {
     return sendError(res, 400, "MovieId non valido");
   }
 
   const movie = await prisma.movie.findUnique({
     where: {
-      id: movieId,
+      id: movieIdNumber,
     },
   });
 
@@ -89,10 +94,18 @@ export async function store(req, res) {
     return sendError(res, 400, "MovieId non valido");
   }
 
+  // converto gli ID da stringhe a numeri interi, perché i dati inviati tramite FormData arrivano come stringhe
+  const categoryIdNumber = Number(categoryId);
+
+  // Validazione per categoryId valido
+  if (!Number.isInteger(categoryIdNumber)) {
+    return sendError(res, 400, "CategoryId non valido");
+  }
+
   // Verifico che la categoria esista nel database
   const category = await prisma.category.findUnique({
     where: {
-      id: categoryId,
+      id: categoryIdNumber,
     },
   });
 
@@ -110,9 +123,9 @@ export async function store(req, res) {
       speed,
       durability,
       strength,
-      movieId,
-      technologyId,
-      categoryId,
+      movieId: movieIdNumber,
+      technologyId: technologyIdNumber,
+      categoryId: categoryIdNumber,
     },
   });
 
