@@ -21,6 +21,8 @@ app.use(
 );
 ////////////////// MIDDLEWARES DI SETUP - permette di interpretare le richieste json
 app.use(express.json());
+////////////////// Rende accessibili le risorse contenute nella cartella pubblic
+app.use(express.static("public"));
 
 ////////////////// ROUTES - get è un metodo HTTP
 app.get("/", (req, res) => {
