@@ -1,6 +1,8 @@
 import prisma from "../libs/prismaClient.js";
 import sendError from "../utilities/sendError.js";
 import isValidString from "../utilities/isValidString.js";
+import fs from "fs/promises";
+import path from "path";
 
 export async function index(req, res) {
   const armors = await prisma.armor.findMany();
@@ -272,6 +274,15 @@ export async function destroy(req, res) {
       id,
     },
   });
+
+  // Rimozione dell'immagine collegata all'armatura
+  if (armor.image) {
+    // uso fs.unlink per eliminare fisicamente il file immagine
+    // uso path.join per costruire il percorso completo del file
+    // uso process.cwd() per ottenere la directory principale del progetto
+    // aggiungo public e il percorso dell'immagine salvato nel database
+    await fs.unlink(path.join(process.cwd(), "public", armor.image));
+  }
 
   res.send(`Cancellazione dell'armatura con id ${id}`);
 }
