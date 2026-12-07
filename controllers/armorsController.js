@@ -276,12 +276,12 @@ export async function destroy(req, res) {
   });
 
   // Rimozione dell'immagine collegata all'armatura
-  if (armor.image) {
+  if (deletedArmor.image) {
     // uso fs.unlink per eliminare fisicamente il file immagine
     // uso path.join per costruire il percorso completo del file
     // uso process.cwd() per ottenere la directory principale del progetto
     // aggiungo public e il percorso dell'immagine salvato nel database
-    await fs.unlink(path.join(process.cwd(), "public", armor.image));
+    await fs.unlink(path.join(process.cwd(), "public", deletedArmor.image));
   }
 
   res.send(`Cancellazione dell'armatura con id ${id}`);
