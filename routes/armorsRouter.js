@@ -8,6 +8,8 @@ import {
   destroy,
 } from "../controllers/armorsController.js";
 import upload from "../middlewares/uploads.js";
+import { checkJWT } from "../middlewares/auth.js";
+import { isOwner } from "../middlewares/auth.js";
 
 const router = express.Router();
 
@@ -28,12 +30,12 @@ router.get("/", index);
 router.get("/:id", show);
 
 ////////////////// STORE - creazione di un nuovo elemento (create)
-router.post("/", upload.single("image"), store);
+router.post("/", checkJWT, isOwner, upload.single("image"), store);
 
 ////////////////// PATCH - modifica parziale di un elemento preciso tramite ID (update)
-router.patch("/:id", upload.single("image"), modify);
+router.patch("/:id", checkJWT, isOwner, upload.single("image"), modify);
 
 ////////////////// DELETE - cancellazione di un elemento preciso tramite ID (delete/destroy)
-router.delete("/:id", destroy);
+router.delete("/:id", checkJWT, isOwner, destroy);
 
 export default router;
