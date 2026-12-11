@@ -10,6 +10,7 @@ import {
 import upload from "../middlewares/uploads.js";
 import { checkJWT } from "../middlewares/auth.js";
 import { isOwner } from "../middlewares/auth.js";
+import { optionalJWT } from "../middlewares/auth.js";
 
 const router = express.Router();
 
@@ -24,7 +25,7 @@ const router = express.Router();
  */
 
 ////////////////// INDEX - visualizzazione di tutti gli elementi (read)
-router.get("/", index);
+router.get("/", optionalJWT, index);
 
 ////////////////// SHOW - visualizzazione dettaglio di un singolo e preciso ID(parametro dinamico) (read)
 router.get("/:id", show);
