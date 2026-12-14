@@ -5,7 +5,11 @@ import fs from "fs/promises";
 import path from "path";
 
 export async function index(req, res) {
-  const armors = await prisma.armor.findMany();
+  const armors = await prisma.armor.findMany({
+    include: {
+      category: true,
+    },
+  });
   res.json(armors);
 }
 
